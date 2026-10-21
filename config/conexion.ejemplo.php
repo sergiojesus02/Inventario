@@ -1,6 +1,6 @@
 <?php
 
 $servidor = 'localhost';
-$baseDatos = 'inventario';
-$usuario = 'Tu_Usuario';
-$contrasena = 'Tu_Contrasena'; 
+$baseDatos = 'TU_BASE_DE_DATOS';
+$usuario = 'TU_USUARIO';
+$contrasena = 'TU_CONTRASEÑA';
