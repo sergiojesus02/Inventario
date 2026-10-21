@@ -26,7 +26,7 @@ jobs:
     - name: Verificar sintaxis
       run: |
         php -l src/funciones.php
-        php -l test/test_validaciones.php
+        php -l tests/test_validaciones.php
 
     - name: Ejecutar pruebas
-      run: php test/test_validaciones.php
+      run: php tests/test_validaciones.php
