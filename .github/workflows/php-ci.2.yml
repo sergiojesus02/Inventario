@@ -59,7 +59,7 @@ jobs:
           mysql --protocol=TCP \
             --host="$DB_HOST" \
             --user="$DB_USER" \
-            "$DB_NAME" < tests/estructura_pruebas.sql
+            "$DB_NAME" < tests/inventario_test.sql
 
       - name: Ejecutar pruebas unitarias
         run: php tests/test_validaciones.php
