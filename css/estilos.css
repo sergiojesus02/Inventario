@@ -4,7 +4,7 @@
     --azul-claro: #eaf4ff;
     --turquesa: #13a8b5;
     --blanco: #ffffff;
-    --gris-fondo: #f4f7fb;
+    --gris-fondo: #e3eefb;
     --gris-texto: #526274;
     --borde: #d9e3ef;
     --verde: #18794e;
@@ -31,9 +31,9 @@ body {
     padding: 36px 20px;
     background: linear-gradient(
         135deg,
-        #1e1b4b,
-        #312e81,
-        #4338ca
+        #082b63,
+        #1457a6,
+        #13a8b5
     );
     color: var(--blanco);
 }
@@ -344,9 +344,6 @@ footer {
         font-size: 13px;
     }
 }
-
-
-
 
 /* Estado de inventario: cantidad baja */
 .estado.poco {
