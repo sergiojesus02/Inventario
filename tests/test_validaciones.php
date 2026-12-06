@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../validaciones.php';
+require_once __DIR__ . '/../src/validaciones.php';
 
 $casos = [
     // Pruebas para Nombre (usa 'validarNombreProducto')
@@ -38,4 +38,4 @@ echo "Total: " . count($casos) . "\n";
 echo "Correctas: $correctas\n";
 echo "Fallidas: $fallidas\n";
 
-exit($fallidas > 0 ? 1 : 0);
+exit($fallidas > 0 ? 1 : 0);    

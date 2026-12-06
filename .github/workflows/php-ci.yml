@@ -30,7 +30,6 @@ jobs:
       - name: Ejecutar pruebas
         run: php tests/test_validaciones.php
 
-
   despliegue:
     name: Publicar en InfinityFree
     needs: pruebas
