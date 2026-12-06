@@ -14,19 +14,48 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Descargar código
-      uses: actions/checkout@v4
+      - name: Descargar código
+        uses: actions/checkout@v4
 
-    - name: Configurar PHP
-      uses: shivammathur/setup-php@v2
-      with: 
-        php-version: '8.2'
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
 
+      - name: Verificar sintaxis
+        run: |
+          php -l src/validaciones.php
+          php -l tests/test_validaciones.php
 
-    - name: Verificar sintaxis
-      run: |
-        php -l src/validaciones.php
-        php -l tests/test_validaciones.php
+      - name: Ejecutar pruebas
+        run: php tests/test_validaciones.php
 
-    - name: Ejecutar pruebas
-      run: php tests/test_validaciones.php
+  despliegue:
+    name: Publicar en InfinityFree
+    needs: pruebas
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: despliegue-infinityfree
+      cancel-in-progress: false
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar archivos para publicar
+        run: |
+          mkdir -p publicar
+          cp index.php guardar.php publicar/
+          cp -r css src publicar/
+
+      - name: Subir archivos a InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          local-dir: ./publicar/
+          server-dir: /htdocs/
+          dangerous-clean-slate: false
