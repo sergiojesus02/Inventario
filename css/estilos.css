@@ -420,3 +420,39 @@ footer {
     cursor: not-allowed;
     border-color: var(--borde);
 }
+
+/* Tarjeta "Registrar producto" con color fuerte y buen contraste */
+.tarjeta.formulario {
+    background: #082b63;
+    color: #ffffff;
+    border: 1px solid #061f47;
+}
+
+.tarjeta.formulario h2,
+.tarjeta.formulario label {
+    color: #ffffff;
+}
+
+.tarjeta.formulario .descripcion {
+    color: #dbeafe;
+}
+
+.tarjeta.formulario input {
+    background: #ffffff;
+    color: #082b63;
+    border: 1px solid #bfdbfe;
+}
+
+.tarjeta.formulario input:focus {
+    border-color: #38bdf8;
+    outline: 3px solid rgba(56, 189, 248, 0.35);
+}
+
+.tarjeta.formulario button {
+    background: #13a8b5;
+    color: #ffffff;
+}
+
+.tarjeta.formulario button:hover {
+    background: #0e8a96;
+}
